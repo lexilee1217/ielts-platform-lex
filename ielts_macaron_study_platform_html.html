@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Macaron Study Platform</title>
+  <style>
+    :root {
+      --bg: #f7f3ff;
+      --bg-2: #eef6ff;
+      --card: rgba(255, 255, 255, 0.82);
+      --card-solid: #ffffff;
+      --text: #2f3152;
+      --muted: #7a7fa6;
+      --primary: #8f8df4;
+      --primary-dark: #6e6de8;
+      --secondary: #91c9ff;
+      --pink: #ffc1df;
+      --mint: #b8f2e6;
+      --yellow: #fff0ae;
+      --lavender: #d9cdfb;
+      --line: rgba(111, 113, 170, 0.18);
+      --shadow: 0 20px 45px rgba(105, 92, 180, 0.16);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(255, 193, 223, 0.65), transparent 28%),
+        radial-gradient(circle at 78% 0%, rgba(145, 201, 255, 0.72), transparent 31%),
+        radial-gradient(circle at 88% 88%, rgba(184, 242, 230, 0.55), transparent 28%),
+        linear-gradient(135deg, var(--bg), var(--bg-2));
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 22px;
+      width: min(1500px, calc(100% - 32px));
+      margin: 16px auto;
+      min-height: calc(100vh - 32px);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 16px;
+      height: calc(100vh - 32px);
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 14px 24px rgba(142, 141, 244, 0.28);
+      color: white;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.18;
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 10px;
+    }
+
+    .nav button {
+      border: 0;
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: linear-gradient(135deg, rgba(143, 141, 244, 0.18), rgba(145, 201, 255, 0.25));
+      color: var(--primary-dark);
+      transform: translateX(3px);
+    }
+
+    .side-card {
+      padding: 16px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 193, 223, 0.5), rgba(217, 205, 251, 0.55));
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .side-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .side-card span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .main {
+      padding: 6px 0 0;
+    }
+
+    .hero {
+      position: relative;
+      padding: 28px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(243, 240, 255, 0.7));
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -70px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(145, 201, 255, 0.7), rgba(143, 141, 244, 0.05));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(145, 201, 255, 0.22);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(26px, 3.5vw, 44px);
+      letter-spacing: -1.2px;
+      line-height: 1.08;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .today-card {
+      width: 250px;
+      padding: 18px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(143, 141, 244, 0.85), rgba(145, 201, 255, 0.88));
+      color: white;
+      box-shadow: 0 16px 34px rgba(111, 109, 232, 0.24);
+    }
+
+    .today-card .date {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .today-card .plan {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .today-card .hint {
+      font-size: 12px;
+      opacity: 0.9;
+      line-height: 1.55;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .search-box,
+    select,
+    input,
+    textarea {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 16px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+      transition: 0.18s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus,
+    .search-box:focus {
+      border-color: rgba(143, 141, 244, 0.7);
+      box-shadow: 0 0 0 4px rgba(143, 141, 244, 0.12);
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 12px 15px;
+      cursor: pointer;
+      color: white;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 12px 24px rgba(143, 141, 244, 0.22);
+      transition: 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(143, 141, 244, 0.28);
+    }
+
+    .btn.soft {
+      color: var(--primary-dark);
+      background: rgba(143, 141, 244, 0.13);
+      box-shadow: none;
+    }
+
+    .btn.danger {
+      background: linear-gradient(135deg, #ff9ebb, #ff7fa8);
+    }
+
+    .btn.small {
+      padding: 8px 10px;
+      font-size: 12px;
+      border-radius: 12px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: 26px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 14px 34px rgba(105, 92, 180, 0.12);
+      backdrop-filter: blur(16px);
+    }
+
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      right: -24px;
+      bottom: -28px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(143, 141, 244, 0.12);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .stat-number {
+      margin-top: 8px;
+      font-size: 34px;
+      font-weight: 950;
+      letter-spacing: -1.2px;
+    }
+
+    .stat-sub {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeUp 0.24s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      letter-spacing: -0.4px;
+    }
+
+    .subtext {
+      margin: -8px 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    label span {
+      padding-left: 4px;
+    }
+
+    .entry-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .entry {
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line);
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .entry h3 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .entry-meta {
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(143, 141, 244, 0.12);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge.blue { background: rgba(145, 201, 255, 0.25); color: #427ac0; }
+    .badge.pink { background: rgba(255, 193, 223, 0.35); color: #c95a85; }
+    .badge.mint { background: rgba(184, 242, 230, 0.35); color: #33937f; }
+    .badge.yellow { background: rgba(255, 240, 174, 0.55); color: #a47d0b; }
+
+    .entry p {
+      color: var(--text);
+      line-height: 1.72;
+      margin: 10px 0 0;
+      white-space: pre-wrap;
+    }
+
+    .entry-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .day-pill {
+      padding: 14px 10px;
+      min-height: 92px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .day-pill strong {
+      font-size: 13px;
+    }
+
+    .day-pill span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .day-pill.done {
+      border-color: rgba(143, 141, 244, 0.35);
+      background: linear-gradient(135deg, rgba(217, 205, 251, 0.55), rgba(145, 201, 255, 0.22));
+    }
+
+    .tabs-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .tabs-mini button {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--muted);
+      font-weight: 800;
+      padding: 10px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tabs-mini button.active {
+      background: linear-gradient(135deg, rgba(143, 141, 244, 0.18), rgba(145, 201, 255, 0.25));
+      color: var(--primary-dark);
+      border-color: rgba(143, 141, 244, 0.35);
+    }
+
+    .progress-wrap {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(143, 141, 244, 0.12);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--pink));
+      transition: 0.35s ease;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 34px 18px;
+      color: var(--muted);
+      border-radius: 22px;
+      border: 1px dashed rgba(122, 127, 166, 0.35);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .quote-card {
+      min-height: 170px;
+      background: linear-gradient(135deg, rgba(255, 240, 174, 0.48), rgba(255, 193, 223, 0.38));
+    }
+
+    .quote-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .quote-card p {
+      margin: 0;
+      line-height: 1.78;
+      color: var(--text);
+    }
+
+    .data-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-dark);
+      background: rgba(143, 141, 244, 0.12);
+      border-radius: 16px;
+      padding: 11px 13px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .file-label input {
+      display: none;
+    }
+
+    @media (max-width: 1100px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .nav {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .side-card {
+        margin-top: 16px;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .today-card {
+        width: 100%;
+      }
+
+      .grid.cols-4,
+      .grid.cols-3,
+      .grid.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .app-shell {
+        width: min(100% - 18px, 1500px);
+        margin: 9px auto;
+      }
+
+      .sidebar,
+      .hero,
+      .card {
+        border-radius: 22px;
+      }
+
+      .nav {
+        grid-template-columns: 1fr;
+      }
+
+      .grid.cols-4,
+      .grid.cols-3,
+      .grid.cols-2,
+      .form-grid,
+      .week-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .entry-head {
+        flex-direction: column;
+      }
+
+      .entry-actions {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">I</div>
+          <div>
+            <h1>IELTS<br />Macaron Lab</h1>
+            <p>Daily practice · Corpus · Vocabulary</p>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <button class="active" data-target="dashboard">🏠 总览 Dashboard</button>
+          <button data-target="daily">📘 每日练习 Log</button>
+          <button data-target="corpus">🗂 写作口语语料库</button>
+          <button data-target="vocab">🍬 单词短语库</button>
+          <button data-target="review">✨ 今日复盘 Review</button>
+          <button data-target="settings">⚙️ 数据管理</button>
+        </nav>
+      </div>
+
+      <div class="side-card">
+        <strong>学习节奏</strong>
+        <span>工作日：每天一套完整练习。<br />周末：集中练口语 Part 1 / 2 / 3，并整理高分表达。</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-content">
+          <div>
+            <div class="eyebrow">💜 Your soft but serious IELTS system</div>
+            <h2>把每一天练过的题，变成真正可复盘的进步。</h2>
+            <p>这个平台会自动保存在浏览器本地。你可以记录每日刷题、分数、错因、范文、口语语料、表达和单词短语，也可以导出 JSON 备份。</p>
+          </div>
+          <div class="today-card">
+            <div class="date" id="todayDate">Today</div>
+            <div class="plan" id="todayPlan">Daily Practice</div>
+            <div class="hint" id="todayHint">完成后记得写下错因和可迁移表达。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section active" id="dashboard">
+        <div class="grid cols-4">
+          <div class="card stat-card">
+            <div class="stat-label">累计练习天数</div>
+            <div class="stat-number" id="statDays">0</div>
+            <div class="stat-sub">Daily log entries</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">本周完成</div>
+            <div class="stat-number" id="statWeek">0/7</div>
+            <div class="stat-sub">Week progress</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">语料数量</div>
+            <div class="stat-number" id="statCorpus">0</div>
+            <div class="stat-sub">Writing & speaking assets</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">单词短语</div>
+            <div class="stat-number" id="statVocab">0</div>
+            <div class="stat-sub">Vocabulary & phrases</div>
+          </div>
+        </div>
+
+        <div class="grid cols-2" style="margin-top:18px;">
+          <div class="card">
+            <h2 class="section-title">本周打卡</h2>
+            <p class="subtext">工作日建议完成一套题；周末建议集中口语输出和语料整理。</p>
+            <div class="progress-wrap"><div class="progress-bar" id="weekProgress"></div></div>
+            <div class="week-strip" id="weekStrip"></div>
+          </div>
+
+          <div class="card quote-card">
+            <h3>今日学习提醒</h3>
+            <p id="dailyQuote">不要只记录“做了什么”，更要记录“为什么错、下次如何避免、哪一句表达可以迁移到下一篇作文或下一次口语”。</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <div class="toolbar">
+            <div>
+              <h2 class="section-title" style="margin-bottom:4px;">最近记录</h2>
+              <p class="subtext" style="margin:0;">快速查看最近 5 条练习和语料积累。</p>
+            </div>
+            <button class="btn soft" onclick="switchSection('daily')">去记录今天</button>
+          </div>
+          <div class="entry-list" id="recentList"></div>
+        </div>
+      </section>
+
+      <section class="section" id="daily">
+        <div class="grid cols-2">
+          <div class="card">
+            <h2 class="section-title">每日练习记录 Log</h2>
+            <p class="subtext">建议每天只记关键内容：练了哪一套、四科分数/正确率、错因、今天沉淀的表达。</p>
+            <form id="dailyForm" class="form-grid">
+              <input type="hidden" id="dailyId" />
+              <label><span>日期 Date</span><input type="date" id="dailyDateInput" required /></label>
+              <label><span>练习类型 Type</span>
+                <select id="dailyType">
+                  <option>完整套题 Full Test</option>
+                  <option>听力 Listening</option>
+                  <option>阅读 Reading</option>
+                  <option>写作 Writing</option>
+                  <option>口语 Speaking</option>
+                  <option>周末口语 Weekend Speaking</option>
+                </select>
+              </label>
+              <label><span>题源 / 套题 Source</span><input id="dailySource" placeholder="例如：Cambridge 18 Test 1" /></label>
+              <label><span>用时 Time Spent</span><input id="dailyTime" placeholder="例如：2h 30min" /></label>
+              <label><span>听力 Listening</span><input id="dailyListening" placeholder="例如：32/40 或 Band 7.5" /></label>
+              <label><span>阅读 Reading</span><input id="dailyReading" placeholder="例如：30/40 或 Band 7.0" /></label>
+              <label><span>写作 Writing</span><input id="dailyWriting" placeholder="例如：Task2 估分 6.5" /></label>
+              <label><span>口语 Speaking</span><input id="dailySpeaking" placeholder="例如：Part2 2分钟完成" /></label>
+              <label class="full"><span>错因与复盘 Mistakes & Reflection</span><textarea id="dailyMistakes" placeholder="今天主要错在哪里？是定位、同义替换、审题、语法、逻辑，还是表达不够自然？"></textarea></label>
+              <label class="full"><span>今日可迁移表达 Useful Expressions</span><textarea id="dailyExpressions" placeholder="把今天看到的好句子、同义替换、口语句型放这里。"></textarea></label>
+              <div class="full data-actions">
+                <button class="btn" type="submit">保存记录</button>
+                <button class="btn soft" type="button" onclick="resetDailyForm()">清空表单</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h2 class="section-title" style="margin-bottom:4px;">练习记录列表</h2>
+                <p class="subtext" style="margin:0;">可搜索题源、错因、表达。</p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <input class="search-box" id="dailySearch" placeholder="搜索每日记录..." />
+              <select id="dailyFilter">
+                <option value="all">全部类型</option>
+                <option>完整套题 Full Test</option>
+                <option>听力 Listening</option>
+                <option>阅读 Reading</option>
+                <option>写作 Writing</option>
+                <option>口语 Speaking</option>
+                <option>周末口语 Weekend Speaking</option>
+              </select>
+            </div>
+            <div class="entry-list" id="dailyList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="corpus">
+        <div class="grid cols-2">
+          <div class="card">
+            <h2 class="section-title">写作 / 口语语料库</h2>
+            <p class="subtext">把每次范文、口语答案、主题表达、替换词按板块存起来，后期可以按 topic 快速调用。</p>
+            <form id="corpusForm" class="form-grid">
+              <input type="hidden" id="corpusId" />
+              <label><span>板块 Section</span>
+                <select id="corpusSection">
+                  <option>Writing Task 1</option>
+                  <option>Writing Task 2</option>
+                  <option>Speaking Part 1</option>
+                  <option>Speaking Part 2</option>
+                  <option>Speaking Part 3</option>
+                </select>
+              </label>
+              <label><span>话题 Topic</span><input id="corpusTopic" placeholder="例如：Technology / Work / Hometown" required /></label>
+              <label class="full"><span>标题 Title</span><input id="corpusTitle" placeholder="例如：广告中强调产品创新的 Task2 范文" required /></label>
+              <label class="full"><span>范文 / 回答 Sample Answer</span><textarea id="corpusSample" placeholder="把你的范文、修改版答案或口语回答放这里。"></textarea></label>
+              <label class="full"><span>表达积累 Expressions</span><textarea id="corpusExpressions" placeholder="例如：This can be mainly attributed to... / a growing awareness of..."></textarea></label>
+              <label class="full"><span>适用场景 Notes</span><textarea id="corpusNotes" placeholder="这组语料适合哪些题？有什么注意事项？"></textarea></label>
+              <div class="full data-actions">
+                <button class="btn" type="submit">保存语料</button>
+                <button class="btn soft" type="button" onclick="resetCorpusForm()">清空表单</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title">语料列表</h2>
+            <div class="tabs-mini" id="corpusTabs">
+              <button class="active" data-section="all">全部</button>
+              <button data-section="Writing Task 1">Task 1</button>
+              <button data-section="Writing Task 2">Task 2</button>
+              <button data-section="Speaking Part 1">Part 1</button>
+              <button data-section="Speaking Part 2">Part 2</button>
+              <button data-section="Speaking Part 3">Part 3</button>
+            </div>
+            <div class="toolbar">
+              <input class="search-box" id="corpusSearch" placeholder="搜索 topic / 表达 / 范文..." />
+            </div>
+            <div class="entry-list" id="corpusList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="vocab">
+        <div class="grid cols-2">
+          <div class="card">
+            <h2 class="section-title">单词短语积累库</h2>
+            <p class="subtext">不只记意思，最好同时记搭配、例句、适用话题和是否已经复习。</p>
+            <form id="vocabForm" class="form-grid">
+              <input type="hidden" id="vocabId" />
+              <label><span>单词 / 短语</span><input id="vocabTerm" placeholder="例如：outweigh / be attributed to" required /></label>
+              <label><span>类型 Type</span>
+                <select id="vocabType">
+                  <option>Word</option>
+                  <option>Phrase</option>
+                  <option>Collocation</option>
+                  <option>Sentence Pattern</option>
+                  <option>Synonym</option>
+                </select>
+              </label>
+              <label><span>中文含义</span><input id="vocabMeaning" placeholder="例如：超过；归因于" /></label>
+              <label><span>话题标签 Topic</span><input id="vocabTopic" placeholder="例如：Education / Technology" /></label>
+              <label class="full"><span>例句 Example</span><textarea id="vocabExample" placeholder="写一个可以直接迁移到作文或口语里的例句。"></textarea></label>
+              <label class="full"><span>同义替换 / 注意点 Notes</span><textarea id="vocabNotes" placeholder="例如：outweigh 后面直接接名词；不要写 be outweigh than。"></textarea></label>
+              <div class="full data-actions">
+                <button class="btn" type="submit">保存词条</button>
+                <button class="btn soft" type="button" onclick="resetVocabForm()">清空表单</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h2 class="section-title" style="margin-bottom:4px;">词条列表</h2>
+                <p class="subtext" style="margin:0;">点击“已复习”可以标记复盘状态。</p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <input class="search-box" id="vocabSearch" placeholder="搜索单词、中文、例句..." />
+              <select id="vocabFilter">
+                <option value="all">全部类型</option>
+                <option>Word</option>
+                <option>Phrase</option>
+                <option>Collocation</option>
+                <option>Sentence Pattern</option>
+                <option>Synonym</option>
+              </select>
+            </div>
+            <div class="entry-list" id="vocabList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="review">
+        <div class="grid cols-2">
+          <div class="card">
+            <h2 class="section-title">今日复盘清单</h2>
+            <p class="subtext">每天结束前，用 5 分钟把错题和表达重新压缩成可复用资产。</p>
+            <div class="entry-list" id="reviewList"></div>
+          </div>
+          <div class="card">
+            <h2 class="section-title">随机抽背</h2>
+            <p class="subtext">随机抽取一个词条或语料，检查你是否能主动输出。</p>
+            <div class="entry" id="randomCard">
+              <h3>点击按钮开始抽背</h3>
+              <p>建议你先自己说一遍，再打开原文看。</p>
+            </div>
+            <button class="btn" style="margin-top:12px;" onclick="drawRandom()">随机抽一条</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="settings">
+        <div class="card">
+          <h2 class="section-title">数据管理</h2>
+          <p class="subtext">所有数据默认保存在当前浏览器 localStorage。换电脑或清理浏览器前，请先导出备份。</p>
+          <div class="data-actions">
+            <button class="btn" onclick="exportData()">导出 JSON 备份</button>
+            <label class="file-label">导入 JSON 备份<input type="file" id="importFile" accept="application/json" /></label>
+            <button class="btn soft" onclick="loadSampleData()">重新载入示例数据</button>
+            <button class="btn danger" onclick="clearAllData()">清空全部数据</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h2 class="section-title">使用建议</h2>
+          <div class="entry-list">
+            <div class="entry"><h3>工作日</h3><p>每天记录一套题：题源、四科结果、错因、今日表达。重点不是堆数量，而是把错因归类。</p></div>
+            <div class="entry"><h3>周末</h3><p>集中练口语 Part 1 / 2 / 3。每次留下一个 2 分钟版本、一个关键词版本、3–5 个可以复用的自然表达。</p></div>
+            <div class="entry"><h3>写作</h3><p>每篇范文都拆成：题目类型、核心观点、主体段逻辑、亮点表达、可迁移句型。</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ielts_macaron_platform_v1";
+
+    const defaultData = {
+      daily: [
+        {
+          id: makeId(),
+          date: formatDate(new Date()),
+          type: "完整套题 Full Test",
+          source: "Cambridge 18 Test 1",
+          time: "2h 40min",
+          listening: "32/40",
+          reading: "30/40",
+          writing: "Task 2 6.5",
+          speaking: "未练",
+          mistakes: "阅读错因：定位太慢，同义替换没有及时识别。听力错因：复数和数字拼写细节漏掉。",
+          expressions: "This can be mainly attributed to...\nIt is widely believed that...\nfrom a long-term perspective"
+        }
+      ],
+      corpus: [
+        {
+          id: makeId(),
+          section: "Writing Task 2",
+          topic: "Advertising / Innovation",
+          title: "Why businesses emphasise new products",
+          sample: "Businesses often highlight novelty because consumers are easily attracted by fresh features and updated designs. However, real innovation should improve user experience rather than simply create a marketing label.",
+          expressions: "highlight novelty\nupdated designs\nimprove user experience\na marketing label",
+          notes: "适合广告、消费、科技创新类话题。"
+        },
+        {
+          id: makeId(),
+          section: "Speaking Part 2",
+          topic: "Electronic Device / STM32 Car",
+          title: "A problem with using an electronic device",
+          sample: "I once had a problem when testing an STM32 smart car. The car failed to follow the track smoothly, so our team checked the sensor values and adjusted the control logic step by step.",
+          expressions: "failed to follow the track smoothly\nadjusted the control logic\nstep by step\ntroubleshooting process",
+          notes: "适合 device、project、problem-solving 类口语题。"
+        }
+      ],
+      vocab: [
+        {
+          id: makeId(),
+          term: "outweigh",
+          type: "Word",
+          meaning: "超过；比……更重要",
+          topic: "Writing Task 2",
+          example: "I believe the benefits of this trend outweigh its potential drawbacks.",
+          notes: "outweigh 后面直接接名词，不写 outweigh than。",
+          reviewed: false
+        },
+        {
+          id: makeId(),
+          term: "be mainly attributed to",
+          type: "Phrase",
+          meaning: "主要归因于",
+          topic: "Cause / Reason",
+          example: "This change can be mainly attributed to the rapid development of digital technology.",
+          notes: "适合原因分析段。",
+          reviewed: false
+        }
+      ]
+    };
+
+    let data = loadData();
+    let activeCorpusSection = "all";
+
+    function makeId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    }
+
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultData));
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+      try {
+        const parsed = JSON.parse(saved);
+        return {
+          daily: parsed.daily || [],
+          corpus: parsed.corpus || [],
+          vocab: parsed.vocab || []
+        };
+      } catch (error) {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      renderAll();
+    }
+
+    function formatDate(date) {
+      const d = new Date(date);
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function escapeHTML(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function getDayPlan(date = new Date()) {
+      const day = date.getDay();
+      if (day === 0 || day === 6) {
+        return {
+          plan: "Weekend Speaking",
+          hint: "今天适合练口语 Part 1 / 2 / 3，再整理一组可复用语料。"
+        };
+      }
+      return {
+        plan: "One Full Test",
+        hint: "今天完成一套练习，并记录分数、错因和可迁移表达。"
+      };
+    }
+
+    function setupToday() {
+      const now = new Date();
+      const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+      const plan = getDayPlan(now);
+      document.getElementById("todayDate").textContent = `${formatDate(now)} · ${weekdays[now.getDay()]}`;
+      document.getElementById("todayPlan").textContent = plan.plan;
+      document.getElementById("todayHint").textContent = plan.hint;
+      document.getElementById("dailyDateInput").value = formatDate(now);
+      if (now.getDay() === 0 || now.getDay() === 6) {
+        document.getElementById("dailyType").value = "周末口语 Weekend Speaking";
+      }
+    }
+
+    function switchSection(target) {
+      document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
+      document.getElementById(target).classList.add("active");
+      document.querySelectorAll(".nav button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === target);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("nav").addEventListener("click", event => {
+      const button = event.target.closest("button[data-target]");
+      if (button) switchSection(button.dataset.target);
+    });
+
+    function renderDashboard() {
+      const uniqueDays = new Set(data.daily.map(item => item.date)).size;
+      document.getElementById("statDays").textContent = uniqueDays;
+      document.getElementById("statCorpus").textContent = data.corpus.length;
+      document.getElementById("statVocab").textContent = data.vocab.length;
+
+      const weekDates = getCurrentWeekDates();
+      const completed = weekDates.filter(date => data.daily.some(item => item.date === date)).length;
+      document.getElementById("statWeek").textContent = `${completed}/7`;
+      document.getElementById("weekProgress").style.width = `${Math.round((completed / 7) * 100)}%`;
+
+      const weekStrip = document.getElementById("weekStrip");
+      const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      weekStrip.innerHTML = weekDates.map((date, index) => {
+        const matched = data.daily.find(item => item.date === date);
+        const weekend = index >= 5;
+        const plan = weekend ? "口语练习" : "一套题";
+        return `
+          <div class="day-pill ${matched ? "done" : ""}">
+            <strong>${labels[index]}</strong>
+            <span>${date.slice(5)}</span>
+            <span>${matched ? "✅ 已完成" : plan}</span>
+          </div>
+        `;
+      }).join("");
+
+      const recent = [
+        ...data.daily.map(item => ({ kind: "练习", date: item.date, title: item.source || item.type, body: item.mistakes || item.expressions || "暂无复盘" })),
+        ...data.corpus.map(item => ({ kind: "语料", date: "Corpus", title: item.title, body: item.expressions || item.sample || "暂无内容" }))
+      ].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 5);
+
+      const recentList = document.getElementById("recentList");
+      recentList.innerHTML = recent.length ? recent.map(item => `
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <h3>${escapeHTML(item.title)}</h3>
+              <div class="entry-meta"><span class="badge">${escapeHTML(item.kind)}</span><span>${escapeHTML(item.date)}</span></div>
+            </div>
+          </div>
+          <p>${escapeHTML(item.body).slice(0, 220)}${item.body.length > 220 ? "..." : ""}</p>
+        </div>
+      `).join("") : `<div class="empty">还没有记录，先去写下今天练了什么吧。</div>`;
+    }
+
+    function getCurrentWeekDates() {
+      const now = new Date();
+      const day = now.getDay() || 7;
+      const monday = new Date(now);
+      monday.setDate(now.getDate() - day + 1);
+      return Array.from({ length: 7 }, (_, index) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + index);
+        return formatDate(d);
+      });
+    }
+
+    function renderDaily() {
+      const query = document.getElementById("dailySearch").value.trim().toLowerCase();
+      const filter = document.getElementById("dailyFilter").value;
+      const list = data.daily
+        .filter(item => filter === "all" || item.type === filter)
+        .filter(item => JSON.stringify(item).toLowerCase().includes(query))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      document.getElementById("dailyList").innerHTML = list.length ? list.map(item => `
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <h3>${escapeHTML(item.source || item.type)}</h3>
+              <div class="entry-meta">
+                <span class="badge blue">${escapeHTML(item.date)}</span>
+                <span class="badge">${escapeHTML(item.type)}</span>
+                ${item.time ? `<span class="badge mint">${escapeHTML(item.time)}</span>` : ""}
+              </div>
+            </div>
+            <div class="entry-actions">
+              <button class="btn soft small" onclick="editDaily('${item.id}')">编辑</button>
+              <button class="btn danger small" onclick="deleteItem('daily','${item.id}')">删除</button>
+            </div>
+          </div>
+          <div class="entry-meta">
+            ${item.listening ? `<span>🎧 ${escapeHTML(item.listening)}</span>` : ""}
+            ${item.reading ? `<span>📖 ${escapeHTML(item.reading)}</span>` : ""}
+            ${item.writing ? `<span>✍️ ${escapeHTML(item.writing)}</span>` : ""}
+            ${item.speaking ? `<span>🗣 ${escapeHTML(item.speaking)}</span>` : ""}
+          </div>
+          ${item.mistakes ? `<p><strong>错因复盘：</strong>\n${escapeHTML(item.mistakes)}</p>` : ""}
+          ${item.expressions ? `<p><strong>表达沉淀：</strong>\n${escapeHTML(item.expressions)}</p>` : ""}
+        </div>
+      `).join("") : `<div class="empty">没有找到对应练习记录。</div>`;
+    }
+
+    document.getElementById("dailyForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const item = {
+        id: document.getElementById("dailyId").value || makeId(),
+        date: document.getElementById("dailyDateInput").value,
+        type: document.getElementById("dailyType").value,
+        source: document.getElementById("dailySource").value.trim(),
+        time: document.getElementById("dailyTime").value.trim(),
+        listening: document.getElementById("dailyListening").value.trim(),
+        reading: document.getElementById("dailyReading").value.trim(),
+        writing: document.getElementById("dailyWriting").value.trim(),
+        speaking: document.getElementById("dailySpeaking").value.trim(),
+        mistakes: document.getElementById("dailyMistakes").value.trim(),
+        expressions: document.getElementById("dailyExpressions").value.trim()
+      };
+      upsert("daily", item);
+      resetDailyForm();
+    });
+
+    function editDaily(id) {
+      const item = data.daily.find(entry => entry.id === id);
+      if (!item) return;
+      switchSection("daily");
+      document.getElementById("dailyId").value = item.id;
+      document.getElementById("dailyDateInput").value = item.date;
+      document.getElementById("dailyType").value = item.type;
+      document.getElementById("dailySource").value = item.source || "";
+      document.getElementById("dailyTime").value = item.time || "";
+      document.getElementById("dailyListening").value = item.listening || "";
+      document.getElementById("dailyReading").value = item.reading || "";
+      document.getElementById("dailyWriting").value = item.writing || "";
+      document.getElementById("dailySpeaking").value = item.speaking || "";
+      document.getElementById("dailyMistakes").value = item.mistakes || "";
+      document.getElementById("dailyExpressions").value = item.expressions || "";
+    }
+
+    function resetDailyForm() {
+      document.getElementById("dailyForm").reset();
+      document.getElementById("dailyId").value = "";
+      document.getElementById("dailyDateInput").value = formatDate(new Date());
+      const now = new Date();
+      if (now.getDay() === 0 || now.getDay() === 6) {
+        document.getElementById("dailyType").value = "周末口语 Weekend Speaking";
+      }
+    }
+
+    function renderCorpus() {
+      const query = document.getElementById("corpusSearch").value.trim().toLowerCase();
+      const list = data.corpus
+        .filter(item => activeCorpusSection === "all" || item.section === activeCorpusSection)
+        .filter(item => JSON.stringify(item).toLowerCase().includes(query))
+        .sort((a, b) => a.section.localeCompare(b.section));
+
+      document.getElementById("corpusList").innerHTML = list.length ? list.map(item => `
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <h3>${escapeHTML(item.title)}</h3>
+              <div class="entry-meta">
+                <span class="badge pink">${escapeHTML(item.section)}</span>
+                <span class="badge blue">${escapeHTML(item.topic)}</span>
+              </div>
+            </div>
+            <div class="entry-actions">
+              <button class="btn soft small" onclick="editCorpus('${item.id}')">编辑</button>
+              <button class="btn danger small" onclick="deleteItem('corpus','${item.id}')">删除</button>
+            </div>
+          </div>
+          ${item.sample ? `<p><strong>范文 / 回答：</strong>\n${escapeHTML(item.sample)}</p>` : ""}
+          ${item.expressions ? `<p><strong>表达：</strong>\n${escapeHTML(item.expressions)}</p>` : ""}
+          ${item.notes ? `<p><strong>适用场景：</strong>\n${escapeHTML(item.notes)}</p>` : ""}
+        </div>
+      `).join("") : `<div class="empty">还没有这个板块的语料。</div>`;
+    }
+
+    document.getElementById("corpusTabs").addEventListener("click", event => {
+      const button = event.target.closest("button[data-section]");
+      if (!button) return;
+      activeCorpusSection = button.dataset.section;
+      document.querySelectorAll("#corpusTabs button").forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+      renderCorpus();
+    });
+
+    document.getElementById("corpusForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const item = {
+        id: document.getElementById("corpusId").value || makeId(),
+        section: document.getElementById("corpusSection").value,
+        topic: document.getElementById("corpusTopic").value.trim(),
+        title: document.getElementById("corpusTitle").value.trim(),
+        sample: document.getElementById("corpusSample").value.trim(),
+        expressions: document.getElementById("corpusExpressions").value.trim(),
+        notes: document.getElementById("corpusNotes").value.trim()
+      };
+      upsert("corpus", item);
+      resetCorpusForm();
+    });
+
+    function editCorpus(id) {
+      const item = data.corpus.find(entry => entry.id === id);
+      if (!item) return;
+      switchSection("corpus");
+      document.getElementById("corpusId").value = item.id;
+      document.getElementById("corpusSection").value = item.section;
+      document.getElementById("corpusTopic").value = item.topic || "";
+      document.getElementById("corpusTitle").value = item.title || "";
+      document.getElementById("corpusSample").value = item.sample || "";
+      document.getElementById("corpusExpressions").value = item.expressions || "";
+      document.getElementById("corpusNotes").value = item.notes || "";
+    }
+
+    function resetCorpusForm() {
+      document.getElementById("corpusForm").reset();
+      document.getElementById("corpusId").value = "";
+    }
+
+    function renderVocab() {
+      const query = document.getElementById("vocabSearch").value.trim().toLowerCase();
+      const filter = document.getElementById("vocabFilter").value;
+      const list = data.vocab
+        .filter(item => filter === "all" || item.type === filter)
+        .filter(item => JSON.stringify(item).toLowerCase().includes(query))
+        .sort((a, b) => Number(a.reviewed) - Number(b.reviewed));
+
+      document.getElementById("vocabList").innerHTML = list.length ? list.map(item => `
+        <div class="entry">
+          <div class="entry-head">
+            <div>
+              <h3>${escapeHTML(item.term)}</h3>
+              <div class="entry-meta">
+                <span class="badge yellow">${escapeHTML(item.type)}</span>
+                ${item.topic ? `<span class="badge blue">${escapeHTML(item.topic)}</span>` : ""}
+                ${item.reviewed ? `<span class="badge mint">已复习</span>` : `<span class="badge pink">待复习</span>`}
+              </div>
+            </div>
+            <div class="entry-actions">
+              <button class="btn soft small" onclick="toggleReviewed('${item.id}')">${item.reviewed ? "取消复习" : "已复习"}</button>
+              <button class="btn soft small" onclick="editVocab('${item.id}')">编辑</button>
+              <button class="btn danger small" onclick="deleteItem('vocab','${item.id}')">删除</button>
+            </div>
+          </div>
+          ${item.meaning ? `<p><strong>中文：</strong>${escapeHTML(item.meaning)}</p>` : ""}
+          ${item.example ? `<p><strong>例句：</strong>\n${escapeHTML(item.example)}</p>` : ""}
+          ${item.notes ? `<p><strong>注意点：</strong>\n${escapeHTML(item.notes)}</p>` : ""}
+        </div>
+      `).join("") : `<div class="empty">还没有对应词条。</div>`;
+    }
+
+    document.getElementById("vocabForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const id = document.getElementById("vocabId").value || makeId();
+      const existing = data.vocab.find(item => item.id === id);
+      const item = {
+        id,
+        term: document.getElementById("vocabTerm").value.trim(),
+        type: document.getElementById("vocabType").value,
+        meaning: document.getElementById("vocabMeaning").value.trim(),
+        topic: document.getElementById("vocabTopic").value.trim(),
+        example: document.getElementById("vocabExample").value.trim(),
+        notes: document.getElementById("vocabNotes").value.trim(),
+        reviewed: existing ? existing.reviewed : false
+      };
+      upsert("vocab", item);
+      resetVocabForm();
+    });
+
+    function editVocab(id) {
+      const item = data.vocab.find(entry => entry.id === id);
+      if (!item) return;
+      switchSection("vocab");
+      document.getElementById("vocabId").value = item.id;
+      document.getElementById("vocabTerm").value = item.term || "";
+      document.getElementById("vocabType").value = item.type || "Word";
+      document.getElementById("vocabMeaning").value = item.meaning || "";
+      document.getElementById("vocabTopic").value = item.topic || "";
+      document.getElementById("vocabExample").value = item.example || "";
+      document.getElementById("vocabNotes").value = item.notes || "";
+    }
+
+    function resetVocabForm() {
+      document.getElementById("vocabForm").reset();
+      document.getElementById("vocabId").value = "";
+    }
+
+    function toggleReviewed(id) {
+      const item = data.vocab.find(entry => entry.id === id);
+      if (item) {
+        item.reviewed = !item.reviewed;
+        saveData();
+      }
+    }
+
+    function renderReview() {
+      const today = formatDate(new Date());
+      const todayLogs = data.daily.filter(item => item.date === today);
+      const unreviewed = data.vocab.filter(item => !item.reviewed).slice(0, 5);
+      const reviewList = document.getElementById("reviewList");
+      const blocks = [];
+
+      if (todayLogs.length) {
+        blocks.push(...todayLogs.map(item => `
+          <div class="entry">
+            <h3>今天练习：${escapeHTML(item.source || item.type)}</h3>
+            <p>${escapeHTML(item.mistakes || "今天还没有写错因复盘，建议补上。")}</p>
+          </div>
+        `));
+      } else {
+        blocks.push(`<div class="entry"><h3>今天还没有 Log</h3><p>先完成今天的练习，再记录题源、结果、错因和表达。</p></div>`);
+      }
+
+      if (unreviewed.length) {
+        blocks.push(`<div class="entry"><h3>待复习词条</h3><p>${unreviewed.map(item => escapeHTML(item.term)).join(" / ")}</p></div>`);
+      }
+
+      blocks.push(`<div class="entry"><h3>复盘三问</h3><p>1. 今天最主要的失分原因是什么？\n2. 今天有哪 3 个表达可以迁移到下一篇作文或下一次口语？\n3. 明天练习时要刻意避免什么？</p></div>`);
+      reviewList.innerHTML = blocks.join("");
+    }
+
+    function drawRandom() {
+      const pool = [
+        ...data.vocab.map(item => ({ type: "词条", title: item.term, body: `${item.meaning || ""}\n${item.example || ""}\n${item.notes || ""}` })),
+        ...data.corpus.map(item => ({ type: "语料", title: item.title, body: `${item.topic}\n${item.expressions || item.sample || ""}` }))
+      ];
+      const card = document.getElementById("randomCard");
+      if (!pool.length) {
+        card.innerHTML = `<h3>暂无可抽背内容</h3><p>先添加一些词条或语料吧。</p>`;
+        return;
+      }
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      card.innerHTML = `
+        <h3>${escapeHTML(item.title)}</h3>
+        <div class="entry-meta"><span class="badge">${escapeHTML(item.type)}</span></div>
+        <p>${escapeHTML(item.body)}</p>
+      `;
+    }
+
+    function upsert(collection, item) {
+      const index = data[collection].findIndex(entry => entry.id === item.id);
+      if (index >= 0) data[collection][index] = item;
+      else data[collection].push(item);
+      saveData();
+    }
+
+    function deleteItem(collection, id) {
+      if (!confirm("确定删除这条记录吗？")) return;
+      data[collection] = data[collection].filter(item => item.id !== id);
+      saveData();
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ielts-macaron-backup-${formatDate(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("importFile").addEventListener("change", event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          data = {
+            daily: imported.daily || [],
+            corpus: imported.corpus || [],
+            vocab: imported.vocab || []
+          };
+          saveData();
+          alert("导入成功！");
+        } catch (error) {
+          alert("导入失败：请确认文件是正确的 JSON 备份。");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    });
+
+    function loadSampleData() {
+      if (!confirm("这会覆盖当前数据为示例数据，确定吗？")) return;
+      data = JSON.parse(JSON.stringify(defaultData));
+      saveData();
+    }
+
+    function clearAllData() {
+      if (!confirm("确定清空全部数据吗？此操作不可恢复。")) return;
+      data = { daily: [], corpus: [], vocab: [] };
+      saveData();
+    }
+
+    ["dailySearch", "dailyFilter", "corpusSearch", "vocabSearch", "vocabFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderAll);
+      document.getElementById(id).addEventListener("change", renderAll);
+    });
+
+    function renderAll() {
+      renderDashboard();
+      renderDaily();
+      renderCorpus();
+      renderVocab();
+      renderReview();
+    }
+
+    setupToday();
+    renderAll();
+  </script>
+</body>
+</html>
